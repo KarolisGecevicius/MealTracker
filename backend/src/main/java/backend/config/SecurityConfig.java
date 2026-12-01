@@ -40,11 +40,9 @@ public class SecurityConfig
                 .deleteCookies("JSESSIONID")        
             )
             .csrf(csrf -> csrf.disable()) // temporary for login to get working REMOVE LATER!!!
-            //.authorizeHttpRequests(auth -> auth // define which http requests users are allowed to access
-            //    .requestMatchers("/auth/login", "/auth/register").permitAll() // allows everyone to access this endpoint
-            //    .anyRequest().authenticated() // for any other endpoints user is required to be authenticated
-            .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll() // temporary
+            .authorizeHttpRequests(auth -> auth // define which http requests users are allowed to access
+                .requestMatchers("/auth/login", "/auth/register").permitAll() // allows everyone to access this endpoint
+                .anyRequest().authenticated() // for any other endpoints user is required to be authenticated
             );
             
         return http.build(); // build takes all the configurations and creates a new securityFilterChain object

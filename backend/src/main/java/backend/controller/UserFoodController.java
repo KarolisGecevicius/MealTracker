@@ -31,29 +31,29 @@ public class UserFoodController {
     }
 
     @GetMapping // this method answers GET
-    public List<UserFood> getTodaysUserFood(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date, @RequestParam String email) //Authentication authentication)
+    public List<UserFood> getTodaysUserFood(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date, Authentication authentication)
     //@RequestParam means take date from the url after ?
     //DateTimeFormat says the format the date is written in so spring knows how to read it
     // email is taken from the service through authenticate, not from the URL
     {
-        //String email = authentication.getName();
+        String email = authentication.getName();
         return service.getMealsForDay(date, email);
     }
     
 
     @PostMapping //this method answers POST
-    public UserFood addUserFood(@RequestBody @Valid UserFood food, @RequestParam String email)//Authentication authentication) 
+    public UserFood addUserFood(@RequestBody @Valid UserFood food, Authentication authentication) 
     //@reguestbody mean the data is in the body of the request converts json into userfood
     {
-        //String email = authentication.getName();
+        String email = authentication.getName();
         return service.addMeal(email, food);
     }
 
     @DeleteMapping("/{id}") // this method answers DELELTE
-    public void deleteUserFood(@PathVariable int id, @RequestParam String email) // Authentication authentication)
+    public void deleteUserFood(@PathVariable int id, Authentication authentication)
     //Pathvariable takes the number from the URL path
     {
-        //String email = authentication.getName();
+        String email = authentication.getName();
         service.deleteMeal(id, email);
     }
 

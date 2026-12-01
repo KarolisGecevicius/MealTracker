@@ -1,7 +1,6 @@
 package backend.controller;
 
 import backend.model.Food;
-import backend.repository.FoodRepo;
 import backend.services.FoodService;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.security.Principal;
 import java.util.List;
 
 // controllers is the connection to the frontend, defines the urls, receives http requests
