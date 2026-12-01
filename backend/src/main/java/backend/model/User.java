@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name="registered_users")
@@ -17,7 +18,9 @@ public class User
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @Column(unique = true) // only unique emails
+    @NotBlank 
     private String email;
+    @NotBlank 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // lets the password come in from json but never out
     private String hashPassword;
 

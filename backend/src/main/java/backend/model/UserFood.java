@@ -1,12 +1,18 @@
 package backend.model;
 
 import java.time.LocalDate;
-
+import backend.enums.Category;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name="user_meals")
@@ -15,16 +21,32 @@ public class UserFood
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //automatically generates id
     private int id;
-
     private int userId;
+
+    @NotBlank
     private String name;
+    
+    @PositiveOrZero(message = "Calories must be zero or more") // calories must not be negative
     private double calories;
+
+    @PositiveOrZero(message = "Carbs must be zero or more") // carbs must not be negative
     private double carbs;
+
+    @PositiveOrZero(message = "Fat must be zero or more") // fat must not be negative
     private double fat;
+
+    @PositiveOrZero(message = "Protein must be zero or more") // protein must not be negative
     private double protein;
+
+    @NotNull 
     private LocalDate date;
+
+    @Positive(message = "Quantity must be positive")
     private double quantity;
-    private String category;
+
+    @Enumerated(EnumType.STRING) // instead of storing integer indexes, it stores a string
+    @NotNull // must not be null
+    private Category category;
 
     public UserFood()
     {
@@ -34,6 +56,11 @@ public class UserFood
     public int getId()
     {
         return id;
+    }
+
+    public void setId(int id)
+    {
+        this.id=id;
     }
 
     public int getUserId()
@@ -116,12 +143,12 @@ public class UserFood
         this.quantity=quantity;
     }
 
-    public String getCategory()
+    public Category getCategory()
     {
         return category;
     }
 
-    public void setCategory(String category)
+    public void setCategory(Category category)
     {
         this.category=category;
     }

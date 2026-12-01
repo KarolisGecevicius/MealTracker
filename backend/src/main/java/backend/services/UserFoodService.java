@@ -2,11 +2,14 @@ package backend.services;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.stereotype.Service;
 
 import backend.model.User;
+import backend.model.Food;
 import backend.model.UserFood;
+import backend.repository.FoodRepo;
 import backend.repository.UserFoodRepo;
 import backend.repository.UserRepo;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,12 +20,14 @@ public class UserFoodService
 {
     private final UserFoodRepo userFoodRepo;
     private final UserRepo userRepo;
+    private final FoodRepo foodRepo;
 
     //repository is needed to reach the database
-    public UserFoodService(UserFoodRepo userFoodRepo, UserRepo userRepo) 
+    public UserFoodService(UserFoodRepo userFoodRepo, UserRepo userRepo, FoodRepo foodRepo) 
     {
         this.userFoodRepo = userFoodRepo;
         this.userRepo = userRepo;
+        this.foodRepo= foodRepo;
     }
 
     private User getUserByEmail(String email)
@@ -45,14 +50,15 @@ public class UserFoodService
     public UserFood addMeal(String email, UserFood meal)
     {
         User user = getUserByEmail(email);
-        if(meal.getQuantity() <= 0) // checks if quantity is not 0
-        {
-            throw new IllegalArgumentException("Quantity must be positive");
-        }
+        
         if(meal.getDate()==null) //check if a date is sent
         {
-            meal.setDate(LocalDate.now());
+            meal.setDate(LocalDate.now()); // if not use todays date
         }
+        meal.setId(0); // if frotend sends some kind of id and some food exists with that id 
+        // we set the sent id to 0 so it does not overwrite it
+        // set userId based on what user is logged in
+        
         meal.setUserId(user.getId());
         return userFoodRepo.save(meal);
     }    

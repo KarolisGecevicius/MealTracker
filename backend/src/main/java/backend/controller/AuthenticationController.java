@@ -12,7 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 import backend.model.User;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
-
+import jakarta.validation.Valid;
+import backend.services.UserService;
 import backend.services.AuthenticationService;
 
 @RestController 
@@ -20,16 +21,18 @@ import backend.services.AuthenticationService;
 public class AuthenticationController      
 {
     private final AuthenticationService service;
+    private final UserService userService;
 
-    public AuthenticationController(AuthenticationService service)
+    public AuthenticationController(AuthenticationService service, UserService userService)
     {
         this.service=service;
+        this.userService=userService;
     }
 
     @PostMapping(path="/login")
     //@RequestBody tells spring to take the body of the incoming HTTP request
     //and convert it into java object
-    public User authenticateUser(@RequestBody User user, HttpServletRequest request, HttpServletResponse response)
+    public User authenticateUser(@RequestBody @Valid User user, HttpServletRequest request, HttpServletResponse response)
     //HttpServletRequest request - incoming request, HttpServletResponse response - the outgoing response
     {
         User authenticatedUser = service.authenticate(user); // authenticates the user
@@ -45,5 +48,11 @@ public class AuthenticationController
         repo.saveContext(context, request, response); // stores the box on the server and gives 
         // browsewr a cookie which is used to recognize the user
         return authenticatedUser;
+    }
+
+    @PostMapping(path="/register")
+    public User addUser(@RequestBody @Valid User user)
+    {
+        return userService.add(user);
     }
 }
