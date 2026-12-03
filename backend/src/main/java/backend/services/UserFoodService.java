@@ -2,14 +2,9 @@ package backend.services;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.NoSuchElementException;
-
 import org.springframework.stereotype.Service;
-
 import backend.model.User;
-import backend.model.Food;
 import backend.model.UserFood;
-import backend.repository.FoodRepo;
 import backend.repository.UserFoodRepo;
 import backend.repository.UserRepo;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,14 +15,12 @@ public class UserFoodService
 {
     private final UserFoodRepo userFoodRepo;
     private final UserRepo userRepo;
-    private final FoodRepo foodRepo;
 
     //repository is needed to reach the database
-    public UserFoodService(UserFoodRepo userFoodRepo, UserRepo userRepo, FoodRepo foodRepo) 
+    public UserFoodService(UserFoodRepo userFoodRepo, UserRepo userRepo) 
     {
         this.userFoodRepo = userFoodRepo;
         this.userRepo = userRepo;
-        this.foodRepo= foodRepo;
     }
 
     private User getUserByEmail(String email)

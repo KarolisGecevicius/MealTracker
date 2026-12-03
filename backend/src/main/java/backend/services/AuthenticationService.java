@@ -4,8 +4,6 @@ import backend.model.User;
 import backend.repository.UserRepo;
 import org.springframework.transaction.annotation.Transactional;
 
-import static org.mockito.ArgumentMatchers.nullable;
-
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +21,7 @@ public class AuthenticationService
     @Transactional 
     public User authenticate(User user)
     {
-        if(user.getEmail()==null || user.getHashPassword()==nullable(null))
+        if(user.getEmail()==null || user.getHashPassword()==null)
         {
             throw new IllegalArgumentException("Wrong email or password");
         }
